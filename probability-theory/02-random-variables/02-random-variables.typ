@@ -726,7 +726,7 @@ $
 
     Так вот, $F_xi (x)$:
     $
-      & F_xi (x) = limits(integral)_(-oo)^(+oo) f_xi (x) dif x = limits(integral)_(-oo)^(oo) 1/(sigma sqrt(2pi)) dot e^(-(x-a)^2/(2 sigma^2)) dif x = \
+      & F_xi (x) = limits(integral)_(-oo)^x f_xi (x) dif x = limits(integral)_(-oo)^x 1/(sigma sqrt(2pi)) dot e^(-(x-a)^2/(2 sigma^2)) dif x = \
       & = [t = (x-a)/(sigma) quad dif t = (dif x)/(sigma) ==> dif x = sigma dif t] = \
       & = limits(integral)_(-oo)^(+oo) (sigma)/(sigma sqrt(2 pi)) dot e^(-t^2/2) dif t = 1/sqrt(2pi) dot limits(integral)_(-oo)^(+oo) e^(-t^2/2) dif t = 1/sqrt(2pi) dot Phi(t) = \
       & = 1/sqrt(2pi) dot Phi((x-a)/sigma)
