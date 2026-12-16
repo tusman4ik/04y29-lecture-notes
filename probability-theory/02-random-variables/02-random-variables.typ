@@ -28,7 +28,7 @@
 #def(
   [Случайная величина],
   [
-    $cal(F)$-измеримая функция $xi$ на вероятностном пространстве $(Omega, cal(F), P)$, ставящая в соответствие $omega in Omega$ вещественноее число $xi(omega) in RR$
+    $cal(F)$-измеримая функция $xi$ на вероятностном пространстве $(Omega, cal(F), P)$, ставящая в соответствие $omega in Omega$ вещественное число $xi(omega) in RR$
   ]
 )
 
@@ -39,7 +39,7 @@
 //     $
 //       P(xi < X) = P(underbracket({omega in Omega | xi(omega) < X}, in cal(F)))
 //     $
-//     а из содеражния того множества в $cal(F)$ можно явно вычислить его вероятность
+//     а из содержания того множества в $cal(F)$ можно явно вычислить его вероятность
 //   ]
 // )
 
@@ -69,7 +69,7 @@
     $
       sigma({(-oo, X) | X in RR}) subset.eq cal(B)(RR)
     $
-    Докажем включение в обратную сторону. Пусть $cal(F) := sigma({(-oo, X) | X in RR})$, по определнию $sigma$-алгебры для произвольного $a in RR$
+    Докажем включение в обратную сторону. Пусть $cal(F) := sigma({(-oo, X) | X in RR})$, по определению $sigma$-алгебры для произвольного $a in RR$
     $
       forall n in NN quad (-oo, a + 1/n) in cal(F),
     $
@@ -85,11 +85,11 @@
     $
       compl((-oo, a]) = (a, +oo) in cal(F)
     $
-    а значит при проивзольных $a, b in RR$
+    а значит при произвольных $a, b in RR$
     $
       cases(
-        A = (-oo, a) in cal(F),
-        B = (b, +oo) in cal(F)
+        A = (a, +oo) in cal(F),
+        B = (-oo, b) in cal(F)
       ) ==> A inter B in cal(F) <==> (a, b) in cal(F),
     $
     а значит
@@ -100,7 +100,7 @@
 )
 
 
-Итак, $cal(B)(RR)$ порождается интервалами вида $(-oo, X), X in RR$, a как известно из матанализа, вероятностная мера естественным образом продолжается до любого интервала $B=(a in RR, b in RR) in cal(B)(RR)$, а значит мы можем приписать вероятность каждому борелевскому множеству, в результате получаем новое универсальное вероятностное пространство:
+Итак, $cal(B)(RR)$ порождается интервалами вида $(-oo, X), X in RR$, а как известно из матанализа, вероятностная мера естественным образом продолжается до любого интервала $B=(a in RR, b in RR) in cal(B)(RR)$, а значит мы можем приписать вероятность каждому борелевскому множеству, в результате получаем новое универсальное вероятностное пространство:
 $
   (Omega, cal(F), P) -->^xi (RR, cal(B)(RR), P_xi)
 $
@@ -117,7 +117,7 @@ $
 #fun-fact([Основные типы распределений],
 enum(
   numbering: "a)",
-  [Дискретное], [Абсолютно непрерывное], [Их смеси]
+  [Дискретное], [Абсолютно непрерывное], [Их смеси (си)]
 ))
 
 #pagebreak()
@@ -147,7 +147,7 @@ enum(
         $
         Забавный факт: ряд может расходиться (не сходиться абсолютно), в таком случае просто $exists.not E xi$
 
-        Необходима именно *абсолютная сходимость*, поскольку результаты ($X_i$) происходят в произвольном порядке, поэтому от перестановки их метсами результат меняться не должен
+        Необходима именно *абсолютная сходимость*, поскольку результаты ($X_i$) происходят в произвольном порядке, поэтому от перестановки их местами результат меняться не должен
       ],
       [
         *Дисперсия* --- среднее квадратическое отклонение но в квадрате :) (общее определение):
@@ -165,7 +165,7 @@ enum(
           D xi = E xi^2 - (E xi)^2 = sum_(i=1)^oo X_i^2 dot p_i - (E xi)^2
         $
 
-        Смысл дисперсии --- квадрат среднего разброса (рассеивание) случайной величины относительно математического ожидания
+        Смысл дисперсии --- средний квадрат отклонения случайной величины от матожидания
       ],
       [
         *Среднее квадратическое отклонение (СКО):*
@@ -207,13 +207,13 @@ enum(
     $
   ],
   [
-    *Свойство растяжения*
+    *Свойство растяжения:*
     $
       E(C xi) = C dot E xi quad D(C xi) = C^2 dot D xi
     $
   ],
   [
-    *Свойство суммы* ($xi$ и $eta$ --- ДСВ $==> xi + eta$ тоже ДСВ)
+    *Свойство суммы:* ($xi$ и $eta$ --- ДСВ $==> xi + eta$ тоже ДСВ)
     $
       E(xi + eta) = E xi + E eta
     $
@@ -225,7 +225,7 @@ enum(
     $
   ],
   [
-    *Свойство произведения.* ДСВ независимы $<==>$\ $<==> (forall X_i, Y_j in RR)(P(xi = X_i, eta = Y_j) = P(xi = X_i) dot P(eta - Y_j))$. Для независимых $xi, eta$ докажем
+    *Свойство произведения:* ДСВ независимы $<==>$\ $<==> (forall X_i, Y_j in RR)(P(xi = X_i, eta = Y_j) = P(xi = X_i) dot P(eta = Y_j))$. Для независимых $xi, eta$ докажем
     $
       E(xi dot eta) = E xi dot E eta
     $
@@ -247,12 +247,12 @@ enum(
     Распишем по определению:
     $
       & D xi = E(xi - E xi)^2 = E(xi^2 - 2xi dot E xi + (E xi)^2) = \
-      & = E xi^2 - 2 E xi dot E xi + E(E xi^2) = E xi^2 - 2 (E xi)^2  + (E xi)^2 = \
+      & = E xi^2 - 2 E xi dot E(E xi) + E(E xi)^2 = E xi^2 - 2 (E xi)^2  + (E xi)^2 = \
       & = E xi^2 - (E xi)^2 = sum_(i=1)^oo X_i ^ 2 dot p_i - (E xi)^2
     $
   ],
   [
-    *Дисперсия суммы.* Введем понятие ковариации (она билинейная форма):
+    *Дисперсия суммы:* Введем понятие ковариации (она билинейная форма):
     $
       cov(xi, eta) = E(xi eta) - E xi dot E eta
     $
@@ -282,7 +282,7 @@ enum(
   [
     *Распределение Бернулли ($B_p$, где $0 < p < 1$ --- параметр)*
     
-    $xi in B_p$ --- число успехов в 1 испытании, $p$ ---вероятность успеха
+    $xi in B_p$ --- число успехов в 1 испытании, $p$ --- вероятность успеха
 
     #align(center,
       table(
@@ -342,19 +342,26 @@ enum(
     ))
 
     $
-      & E xi = sum_(k=1)^oo k dot P(xi = k) = sum_(k=1)^oo k dot q^(k-1) dot p = p dot sum_(k=1)^oo k dot q^(k-1) = p dot sum_(k=1)^oo (q^k)' = \
-      & = p dot (sum_(k=1)^oo q^k)' = ["геометрическая прогрессия"] = p dot (1/(1-q))' = \
+      & E xi = sum_(k=1)^oo k dot P(xi = k) = sum_(k=1)^oo k dot q^(k-1) dot p = p dot sum_(k=1)^oo k dot q^(k-1) = p dot sum_(k=1)^oo (q^k)'_q = \
+      & = p dot (sum_(k=1)^oo q^k)'_q = ["геометрическая прогрессия"] = p dot (q/(1-q))'_q = \
       & = p dot 1/(1-q)^2 = p/p^2 =  1/p
     $
 
     $
       & E xi^2 = sum_(k=1)^oo k^2 dot q^(k-1) dot p = sum_(k=1)^oo (k dot (k-1) + k) dot q^(k-1) dot p = \
       & = sum_(k=1)^oo k dot (k-1) dot q^(k-1) dot p + underbracket(sum_(k=1)^oo k dot q^(k-1) dot p, = E xi = 1/p) = p q dot sum_(k=1)^oo k dot (k-1) dot q^(k-2) + 1/p = \
-      & = p q dot sum_(k=1)^oo (q^(k-2))'' + E xi = dots
+      & = p q dot sum_(k=1)^oo (q^k)''_q + E xi = ["геометрическая прогрессия"] = p q dot (q/(1-q))''_q + 1/p = \
+      & = p q dot (1/(1-q)^2)'_q + 1/p = p q  dot (-1/(1-q)^4) dot 2(1-q) dot (-1) + 1/p = \
+      & = (2 p q)/(1-q)^3 + 1/p = (2 p q)/p^3 + 1/p = (2q)/p^2 + p/p^2 = (2 q + p)/p^2 = (2 - 2p + p)/p^2 = (2 - p)/p^2
+    $
+
+    Отсюда
+    $
+      D xi = E xi^2 - (E xi)^2 = (2 - p)/p^2 - 1/p^2 = (1 - p)/p^2 = q/p^2
     $
   ],
   [
-    *Распределение Пуассона ($Pi_lambda$, $0 < lambda < 1$)*
+    *Распределение Пуассона ($Pi_lambda$, $lambda > 0$)*
 
     $
       xi in Pi_lambda <==> P(xi = k) = lambda^k/k! dot e^(-lambda), quad "где" k in NN union {0}
@@ -418,7 +425,7 @@ enum(
     $
     и
     $
-      & D xi = sum D xi_i + 2 sum_(i < j) cov(xi_i, xi_j) = K dot n/(N) dot (1 - K/N) + sum_(i < j) cov(xi_i, xi_j) \
+      & D xi = sum D xi_i + 2 sum_(i < j) cov(xi_i, xi_j) = K dot n/(N) dot (1 - K/N) + 2sum_(i < j) cov(xi_i, xi_j) \
     $
     причем
     $
@@ -426,7 +433,7 @@ enum(
     $
     откуда
     $
-      cov(xi_i, xi_j) = (K(K-1))/(N(N-1)) dot K^2/N^2 = -(K(N-K))/(N^2(N-1))
+      cov(xi_i, xi_j) = (K(K-1))/(N(N-1)) - K^2/N^2 = -(K(N-K))/(N^2(N-1))
     $
     то есть
     $
@@ -437,7 +444,7 @@ enum(
 )
 
 #fun-fact-uh(
-  [На лекции так же была затронута #link("https://ru.wikipedia.org/wiki/Задача_о_разорении_игрока", "задача о разорении игрока"), возможно стоит посмотреть что это и разобраться там я хз (ссылка кликабельная должна быть, если что в исходниках можно найти либо просто загуглить и на википедию залезть)]
+  [На лекции также была затронута #link("https://ru.wikipedia.org/wiki/Задача_о_разорении_игрока", "задача о разорении игрока"), возможно стоит посмотреть что это и разобраться там я хз (ссылка кликабельная должна быть, если что в исходниках можно найти либо просто загуглить и на википедию залезть)]
 )
 
 #pagebreak()
@@ -487,9 +494,9 @@ enum(
 Предыдущий пункт был лирическим отступлением и вообще никому не нужен, поэтому перейдем к следующему.
 
 #def(
-  [Абсолютно непрерыная случайная величина],
+  [Абсолютно непрерывная случайная величина],
   [
-    величина $xi$, для которой существует измеримая *функция плотности* $f_xi : RR -> [0, + oo]$, такая что
+    величина $xi$, для которой существует измеримая *функция плотности* $f_xi : RR -> [0, + oo)$, такая что
     $
       F_xi (x) = limits(integral)_(-oo)^x f_xi (t) dif t
     $
@@ -515,7 +522,7 @@ enum(
         & P(a <= xi <= b) = F(b) - F(a) + P(xi = a) = F(b) - F(a) = \
         & = limits(integral)_(-oo)^b f_xi (x) dif x - limits(integral)_(-oo)^a f_xi (x) dif x = limits(integral)_a^b f_xi (x) dif x
       $
-    + *Связь с функцией распределения:* почти всюду (везде, кроме счетного числа точек) верно, что
+    + *Связь с функцией распределения:* почти всюду (везде, кроме множества точек меры $0$) верно, что
     $
       F'_xi (x) = f_xi (x)
     $
@@ -537,7 +544,7 @@ $
 
 #pagebreak()
 
-=== Стандартные абсолюно непрерывные распределения
+=== Стандартные абсолютно непрерывные распределения
 
 #enum(
   numbering: "I.",
@@ -559,7 +566,7 @@ $
       F_xi (x) = cases(
         0\, quad & x < a,
         display((x - a)/(b-a))\, quad & a <= x <= b,
-        0\, quad & x > b
+        1\, quad & x > b
       )
     $
     Теперь матожидание:
@@ -575,7 +582,7 @@ $
     И дисперсия:
     $
       & D xi = E xi^2 - (E xi)^2 = (a^2 + a b + b ^2)/3 - (a^2 + 2 a b + b^2)/4 = \
-      & = (4 a^2 + 4 a b + 4 b ^2 - 3 a^2 - 6 a b - 3 b^2)/12 = (a^2 - 2 a b - b ^2)/12 = \
+      & = (4 a^2 + 4 a b + 4 b ^2 - 3 a^2 - 6 a b - 3 b^2)/12 = (a^2 - 2 a b + b ^2)/12 = \
       & =  (a - b)^2/12 = (b-a)^2/12
     $
   ],
@@ -625,7 +632,7 @@ $
     $
       & integral t^2 e^(-t) dif t = mat(
         delim: "[",
-        u = t^2, dif u = t dif t;
+        u = t^2, dif u = 2 t dif t;
         dif v = e^(-t) dif t, v = -e^(-t)
       ) = - t^2 e^(-t) + integral 2 t e^(-t) dif t = \
       & = -t^2 e^(-t) - 2t e^(-t) - 2 dot integral -e^(-t) dif t = -t^2 e^(-t) -2t e^(-t) - 2 e^(-t) + C= \
@@ -641,7 +648,7 @@ $
     $
     Приведем исходный интеграл к такому виду:
     $
-      E xi^2 = limits(integral)_0^(+oo) alpha x^2 dot e^(-alpha x) dif x = 1/alpha^2 dot limits(integral)_0^(+oo) (alpha x)^2 dot e(-alpha x) dif (alpha x) = 2/alpha^2
+      E xi^2 = limits(integral)_0^(+oo) alpha x^2 dot e^(-alpha x) dif x = 1/alpha^2 dot limits(integral)_0^(+oo) (alpha x)^2 dot e^(-alpha x) dif (alpha x) = 2/alpha^2
     $
     откуда
     $
@@ -657,11 +664,11 @@ $
     $
       phi(x) = e^(-x^2)
     $
-    и интеграллом Пуассона (Гаусса):
+    и интегралом Пуассона (Гаусса):
     $
       limits(integral)_(-oo)^(+oo) e^(-x^2) dif x
     $
-    хочется его посчитать!
+    хочется его посчитать! \ \ \
     #fun-fact(
       [Вычисление интеграла Пуассона],
       [
@@ -673,7 +680,7 @@ $
         $
           I^2 = (limits(integral)_(-oo)^(+oo) e^(-x^2) dif x) dot (limits(integral)_(-oo)^(+oo) e^(-y^2) dif y)
         $
-        Да, переменные неезависимы (если интегралы существуют), запишем как двойной интеграл (имеем право)
+        Да, переменные независимы (если интегралы существуют), запишем как двойной интеграл (имеем право)
         $
           limits(integral)_(-oo)^(+oo) limits(integral)_(-oo)^(+oo) e^(-x^2) dot e^(-y^2) dif y dif x = limits(integral.double)_(RR^2) e^(-(x^2 + y^2)) dif x dif y
         $
@@ -718,18 +725,60 @@ $
     $
       limits(integral)_(-oo)^(+oo) phi (x) dif x = sqrt(pi)
     $
-    Найдем в общем случае $F_xi (x)$ выразить невозможно, поэтому рассмотрим функцию распределения в стандартном нормальном распределении $N(0, 1)$ --- *функцию Лапласа*
+    В общем случае $F_xi (x)$ выразить невозможно, поэтому рассмотрим функцию распределения в стандартном нормальном распределении $N(0, 1)$
     $
       Phi(x) = 1/sqrt(2pi) limits(integral)_(-oo)^x e^(-(t^2)/2) dif t
     $
     в общем случае значение этой функции можно найти через интеграл Пуассона (через аддитивность по пределам интегрирования), но в мире существуют таблицы значений этой функции, поэтому считать ее руками вам почти наверняка не придется.
 
+    #fun-fact(
+      [Функция Лапласа],
+      [
+        В допотопные времена, когда мы все еще под стол ходили (пешком), в этом конспекте было написано, что функция Лапласа это функция стандартного нормального распределения, однако факт состоит в том, что она по-другому определяется:
+        $
+          Phi_0 (x) = 1/sqrt(2pi) limits(integral)_0^x e^((-t^2)/2) dif t
+        $
+
+        Их можно связать с точностью до константы. Сделаем же это:
+        $
+          Phi_0 (0) = 1/sqrt(2pi) limits(integral)_0^0 e^(-t^2/2) dif t = 0
+        $
+        А функция стандартного нормального распределения:
+        $
+          & Phi (0) = 1/sqrt(2pi) limits(integral)_(-oo)^0 e^(-t^2/2) dif t = mat(
+            delim: "[",
+            align: #left,
+            u = display(t/sqrt(2)) ==> dif t = sqrt(2) dif u
+          ) = \
+          & = 1/sqrt(pi) dot limits(integral)_(-oo)^0 e^(-u^2) dif u = ["половина интеграла Пуассона"] = \
+          & = 1/sqrt(pi) dot sqrt(pi)/2 = 1/2
+        $
+        Так вот, идея --- в 0 "середина" подинтегральной функции, а она четна и ее интеграл равен 1, можно было догадаться, что если откусить от него половину получится примерно 1/2, но понял я это поздновато. Вернемся к связыванию $Phi(x)$ и функции Лапласа:
+        $
+          & Phi (x) = 1/sqrt(2 pi) limits(integral)_(-oo)^x e^(-t^2/2) dif t = underbracket(1/sqrt(2pi) limits(integral)_(-oo)^0 e^(-t^2/2) dif t, = Phi(0)) + underbracket(1/sqrt(2pi) limits(integral)_0^x e^(-t^2/2) dif t, =Phi_0 (x)) = \
+          & = Phi(0) + Phi_0 (x) = Phi_0(x) + 1/2
+        $
+        Может возникнуть вопрос, работает ли это для $x < 0$, ответ --- да, потому что (при отрицательном $x$)
+        $
+          & Phi_0 (x) = 1/sqrt(2pi) limits(integral)_0^x e^(-t^2/2) dif t = - 1/sqrt(2pi) limits(integral)_x^0 e^(-t^2/2) dif t = (*) \
+          &  = (*) = -1/sqrt(2pi) limits(integral)_0^(abs(x)) e^(-t^2/2) dif t = -Phi_0 (abs(x))= -Phi_0 (-x)
+        $
+        то есть функция просто нечетна, значит все те манипуляции в целом применимы.
+
+        Пояснение по $(*)$: там хотелось уточнить, что подынтегральная функция четна
+      ]
+    )
+
     Так вот, $F_xi (x)$:
     $
-      & F_xi (x) = limits(integral)_(-oo)^x f_xi (x) dif x = limits(integral)_(-oo)^x 1/(sigma sqrt(2pi)) dot e^(-(x-a)^2/(2 sigma^2)) dif x = \
-      & = [t = (x-a)/(sigma) quad dif t = (dif x)/(sigma) ==> dif x = sigma dif t] = \
-      & = limits(integral)_(-oo)^(+oo) (sigma)/(sigma sqrt(2 pi)) dot e^(-t^2/2) dif t = 1/sqrt(2pi) dot limits(integral)_(-oo)^(+oo) e^(-t^2/2) dif t = 1/sqrt(2pi) dot Phi(t) = \
-      & = 1/sqrt(2pi) dot Phi((x-a)/sigma)
+      & F_xi (x) = limits(integral)_(-oo)^x f_xi (t) dif t = limits(integral)_(-oo)^x 1/(sigma sqrt(2pi)) dot e^(-(t-a)^2/(2 sigma^2)) dif t = \
+      & = mat(
+        align: #left,
+        delim: "[",
+        z = display((t-a)/sigma) ==> t = sigma z + a ==> dif t = sigma dif z;
+        t < x ==> z < display((x - a)/sigma)
+      ) = \
+      & = limits(integral)_(-oo)^((x-a)/sigma) sigma/(sigma sqrt(2pi)) dot e^(-z^2/2) dif z = 1/sqrt(2pi) limits(integral)_(-oo)^((x-a)/sigma) e^(-z^2/2) dif z = Phi((x-a)/sigma)
     $
 
     Теперь матожидание:
@@ -740,7 +789,7 @@ $
     $
     Посчитаем оба интеграла отдельно:
     $
-      I_1 = limits(integral)_(-oo)^(+oo) t dot e^(-t^2)
+      I_1 = limits(integral)_(-oo)^(+oo) t dot e^(-t^2) dif t
     $
     заметим, что подынтегральная функция нечетна, а промежуток интегрирования симметричный $==> I_1 = 0$.
 
@@ -751,9 +800,9 @@ $
 
     Теперь посчитаем $E xi^2$:
     $
-      & E xi^2 = limits(integral)_(-oo)^(+oo) x^2 dot f_xi (x) = limits(integral)_(-oo)^(+oo) x^2 dot 1/(sigma sqrt(2i)) e^(-(x-a)^2/(2 sigma^2)) dif x = \
+      & E xi^2 = limits(integral)_(-oo)^(+oo) x^2 dot f_xi (x) = limits(integral)_(-oo)^(+oo) x^2 dot 1/(sigma sqrt(2pi)) e^(-(x-a)^2/(2 sigma^2)) dif x = \
       & = [t = (x-a)/(sqrt(2) sigma) ==> x^2 = (sqrt(2)sigma t + a)^2 quad dif t = (dif x)/(sqrt(2) sigma) ==> dif x = sqrt(2) sigma dif t] = \
-      & = limits(integral)_(-oo)^(+oo) (sqrt(2) sigma t + a)^2 dot (sqrt(2) sigma)/(sigma sqrt(2pi)) dot e^(-t^2) dif t = limits(integral)_(-oo)^(+oo) (2 sigma^2 t^2 + 2sqrt(2)sigma  a t+ a^2)/(sqrt(pi)) dot e^(-t^2) = \
+      & = limits(integral)_(-oo)^(+oo) (sqrt(2) sigma t + a)^2 dot (sqrt(2) sigma)/(sigma sqrt(2pi)) dot e^(-t^2) dif t = limits(integral)_(-oo)^(+oo) (2 sigma^2 t^2 + 2sqrt(2)sigma  a t+ a^2)/(sqrt(pi)) dot e^(-t^2) dif t = \
       & = (2sigma^2)/sqrt(pi) dot underbracket(limits(integral)_(-oo)^(+oo) t^2 dot e^(-t^2) dif t, = I)  + (2 sqrt(2) sigma a)/sqrt(pi) dot underbracket(limits(integral)_(-oo)^(+oo) t dot e^(-t^2) dif t, =0 "(подынтегральная"\ "функция нечетна)") + a^2/sqrt(pi) dot underbracket(limits(integral)_(-oo)^(+oo) e^(-t^2) dif t, =sqrt(pi) "(интеграл"\ "Пуассона)") = \
       & = (2 sigma^2)/sqrt(pi) dot I + (2 sqrt(2) sigma a)/sqrt(pi) dot 0 + a^2/sqrt(pi) dot sqrt(pi) =  (2 sigma^2)/sqrt(pi) dot I + 0 + a^2 =  (2 sigma^2)/sqrt(pi) dot I + a^2
     $
@@ -787,3 +836,9 @@ $
     $
   ]
 )
+
+
+#pagebreak()
+== Преобразования случайных величин
+
+Значит мысль: 
